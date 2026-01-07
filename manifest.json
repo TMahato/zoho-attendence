@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "Zoho Attendance Filler",
+    "version": "1.0",
+    "description": "Automatically fills Zoho attendance regularization fields with 9 AM - 6 PM (Mon-Fri).",
+    "permissions": [
+        "activeTab",
+        "scripting"
+    ],
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.zoho.com/*",
+                "*://*.zoho.in/*",
+                "*://*.zoho.eu/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "all_frames": true
+        }
+    ]
+}
